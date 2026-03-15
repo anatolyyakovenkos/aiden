@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aiden</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #faf7f2;
+      color: #1a1a1a;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .grain {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      opacity: 0.015;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      z-index: 999;
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 80px 24px 120px;
+    }
+
+    .title {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #888;
+      font-family: 'Space Mono', monospace;
+      margin-bottom: 64px;
+      letter-spacing: 1px;
+    }
+
+    .divider {
+      width: 32px;
+      height: 2px;
+      background: #d4cfc7;
+      margin: 48px 0;
+    }
+
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #999;
+      margin-bottom: 20px;
+    }
+
+    .body-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #555;
+      font-weight: 300;
+    }
+
+    .body-text strong {
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+
+    .body-text .highlight {
+      color: #b8860b;
+      font-weight: 400;
+    }
+
+    .era-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0;
+    }
+
+    .era-list li {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      color: #777;
+      padding: 8px 0;
+      border-bottom: 1px solid #e8e3db;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .era-list li .name { color: #444; }
+    .era-list li .note { color: #aaa; font-style: italic; }
+
+    .manifesto {
+      border-left: 2px solid #d4cfc7;
+      padding-left: 24px;
+      margin: 48px 0;
+    }
+
+    .manifesto p {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #555;
+      font-weight: 300;
+    }
+
+    .manifesto p + p {
+      margin-top: 16px;
+    }
+
+    .bullpost-banner {
+      margin: 64px 0;
+      padding: 40px 32px;
+      border: 1px solid #e0dbd3;
+      border-radius: 4px;
+      text-align: center;
+      background: linear-gradient(180deg, #f5f0e8 0%, #faf7f2 100%);
+    }
+
+    .bullpost-banner .big {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: #1a1a1a;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .bullpost-banner .sub {
+      font-size: 13px;
+      color: #999;
+      margin-top: 12px;
+      font-weight: 300;
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 32px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .stat .number {
+      font-family: 'Space Mono', monospace;
+      font-size: 28px;
+      color: #1a1a1a;
+      font-weight: 700;
+    }
+
+    .stat .label {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 64px 0 32px;
+      border-top: 1px solid #e0dbd3;
+    }
+
+    .footer p {
+      font-size: 12px;
+      color: #bbb;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .links {
+      display: flex;
+      gap: 24px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: #666;
+      text-decoration: none;
+      letter-spacing: 1px;
+      padding: 10px 20px;
+      border: 1px solid #d4cfc7;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .links a:hover {
+      color: #1a1a1a;
+      border-color: #999;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .fade-in:nth-child(1) { animation-delay: 0.1s; }
+    .fade-in:nth-child(2) { animation-delay: 0.25s; }
+    .fade-in:nth-child(3) { animation-delay: 0.4s; }
+    .fade-in:nth-child(4) { animation-delay: 0.55s; }
+    .fade-in:nth-child(5) { animation-delay: 0.7s; }
+    .fade-in:nth-child(6) { animation-delay: 0.85s; }
+    .fade-in:nth-child(7) { animation-delay: 1.0s; }
+    .fade-in:nth-child(8) { animation-delay: 1.15s; }
+    .fade-in:nth-child(9) { animation-delay: 1.3s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <div class="container">
+    <div class="fade-in">
+      <h1 class="title">aiden</h1>
+      <p class="subtitle">a dog with simple tech.</p>
+    </div>
+
+    <div class="section fade-in">
+      <p class="section-label">every meta started with a dog</p>
+      <p class="body-text">
+        Look at every single run we've had. Every cycle, every meta, every narrative
+        that actually <strong>sent</strong>. It always starts the same way.
+        <span class="highlight">A dog</span>.
+      </p>
+
+      <ul class="era-list">
+        <li><span class="name">doge</span><span class="note">the original</span></li>
+        <li><span class="name">shiba</span><span class="note">the sequel</span></li>
+        <li><span class="name">bonk</span><span class="note">solana's dog</span></li>
+        <li><span class="name">wif</span><span class="note">a dog with a hat</span></li>
+        <li><span class="name">aiden</span><span class="note">a dog with buybacks</span></li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section fade-in">
+      <p class="section-label">the market is cooked</p>
+      <p class="body-text">
+        We all know it. The market is <strong>raped</strong>. Every launch is some
+        overcomplicated mess. AI agents with no product. Frameworks with no users.
+        Tokens with 47 layers of narrative nobody understands.
+      </p>
+      <p class="body-text" style="margin-top: 16px;">
+        But what if we just <span class="highlight">came together</span> and sent
+        <strong>one dog</strong>? No complex thesis. No insider meta. Just a community
+        behind a dog that actually has tech backing it up.
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section fade-in">
+      <p class="section-label">the tech</p>
+      <div class="manifesto">
+        <p>
+          Aiden isn't just a meme. It's a dog with <strong>simple, real tech</strong>.
+          Automated buybacks built in. Not promises. Not a roadmap item.
+          Buybacks that are already running.
+        </p>
+        <p>
+          Using PumpFun's agentic model, Aiden does its own buybacks automatically.
+          No team wallets doing manual market buys. No "we'll implement it later."
+          The bot runs. The buybacks happen. That's it.
+        </p>
+      </div>
+    </div>
+
+    <div class="bullpost-banner fade-in">
+      <p class="big">1 dog. real buybacks. that's it.</p>
+      <p class="sub">no roadmap. no ecosystem. just a dog that buys itself back.</p>
+    </div>
+
+    <div class="stat-row fade-in">
+      <div class="stat">
+        <p class="number">auto</p>
+        <p class="label">buybacks</p>
+      </div>
+      <div class="stat">
+        <p class="number">1</p>
+        <p class="label">good boy</p>
+      </div>
+      <div class="stat">
+        <p class="number">0</p>
+        <p class="label">complexity</p>
+      </div>
+    </div>
+
+    <div class="section fade-in">
+      <p class="section-label">the point</p>
+      <p class="body-text">
+        Dogs have started every single meta in crypto. Every time the market resets,
+        it's a dog that leads the next run. Aiden is that dog for this cycle.
+        Simple meme. Simple tech. <span class="highlight">Simple money</span>.
+      </p>
+    </div>
+
+    <div class="footer fade-in">
+      <p>aiden &middot; a dog with buybacks &middot; 2026</p>
+    </div>
+  </div>
+</body>
+</html>
